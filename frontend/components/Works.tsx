@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { revealOnScroll, splitReveal } from "@/lib/gsap";
 
 const PROJECTS = [
@@ -35,17 +36,19 @@ const PROJECTS = [
   },
   {
     idx: "03",
-    title: "OpenVault",
+    title: "Deskwise",
     img: "/art/openvault-desktop.png",
     mobileImg: "/art/openvault-mobile.png",
-    alt: "OpenVault web app shown in a browser window: enterprise document repository and AI knowledge platform",
+    alt: "Deskwise web app shown in a browser window: private multi-tenant AI knowledge base with permission-aware RAG chat",
     tag: "SaaS · AI Platform",
     year: "2026",
     role: "Solo full-stack engineer",
     stack: "Next.js 16 · Django 5 / DRF · PostgreSQL + pgvector · Redis · Celery · AWS ECS · Terraform",
-    desc: "Private, multi-tenant AI knowledge base for organizations. Permission-aware RAG chat answers only from documents the asking user is allowed to see — with citations, audit logs and a 17-case tenant-isolation test matrix. Real-time team chat with an AI participant, deterministic document generation, Stripe billing and MFA. Deployed on AWS ECS Fargate via Terraform: RDS PostgreSQL + pgvector, ElastiCache Redis, Celery, Bedrock through the task role with no API keys.",
+    desc: "Private, multi-tenant AI knowledge base for organizations. Permission-aware RAG chat answers only from documents the asking user is allowed to see — with citations, audit logs and tenant isolation enforced in the query layer. Real-time team chat with an @DeskWise AI participant, deterministic document generation, Stripe billing and MFA. Deployed on AWS ECS Fargate via Terraform, with Bedrock through the task role and no API keys.",
     chips: ["Next.js", "Django DRF", "pgvector RAG", "Celery", "Redis", "AWS ECS Fargate", "Terraform"],
     href: "https://github.com/SenseiSaad/openvault",
+    live: "https://deskwise.saadops.site",
+    caseStudy: "/projects/deskwise",
   },
 ];
 
@@ -132,14 +135,31 @@ export default function Works() {
                     <span className="chip" key={c}>{c}</span>
                   ))}
                 </div>
-                <a
-                  className="work-screen__link"
-                  href={w.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View on GitHub <span className="arr">→</span>
-                </a>
+                <div className="work-screen__links">
+                  {w.live && (
+                    <a
+                      className="work-screen__link"
+                      href={w.live}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Live site <span className="arr">↗</span>
+                    </a>
+                  )}
+                  {w.caseStudy && (
+                    <Link className="work-screen__link" href={w.caseStudy}>
+                      Case study <span className="arr">→</span>
+                    </Link>
+                  )}
+                  <a
+                    className="work-screen__link"
+                    href={w.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub <span className="arr">→</span>
+                  </a>
+                </div>
               </div>
             </article>
           </div>

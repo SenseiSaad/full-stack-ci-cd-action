@@ -7,11 +7,65 @@ export const metadata = {
   description: "Full list of projects by Saad Waseem.",
 };
 
-const PROJECTS = [
-  { name: "Cloud Infrastructure Automation & Deployment", stack: "Terraform · AWS · GitHub Actions", desc: "Provisioned a complete, reproducible AWS infrastructure stack using Terraform. Built automated GitHub Actions CI/CD pipelines that build container images, push them to Amazon ECR, and deploy updates to EC2 on every code push using secure IAM roles.", repo: "Saas_devops" },
-  { name: "Modular REST API Backend", stack: "Django REST Framework · Docker · PostgreSQL", desc: "Designed and developed a modular DRF API managing projects, work experience, logs, and contact submissions to back the personal portfolio site. Fully containerized with Docker and Docker Compose to guarantee parity between local development and production environments.", repo: "Portfolio-backend" },
-  { name: "OpenVault (Deskwise)", stack: "Next.js 16 · Django 5 / DRF · PostgreSQL + pgvector · Redis · Celery · AWS ECS Fargate · Terraform", desc: "Solo full-stack build of a private, multi-tenant AI knowledge base: permission-aware RAG chat (hybrid pgvector + BM25 retrieval) that answers only from documents the asking user may see, with citations, strict tenant isolation, audit logs, real-time team chat with an AI participant, deterministic document generation, Stripe billing and MFA. Deployed on AWS ECS Fargate via Terraform with Bedrock accessed through the ECS task role; covered by 318 backend tests.", repo: "openvault" },
-  { name: "Vehicle Showroom Management API", stack: "Python · Django · React · JWT", desc: "Built a comprehensive vehicle catalog backend and frontend featuring multi-parameter filtering, secure JWT authentication, and Swagger/OpenAPI documentation.", repo: "Showroom" },
+type Project = {
+  idx: string;
+  name: string;
+  tag: string;
+  stack: string;
+  desc: string;
+  links: { label: string; href: string; external?: boolean; accent?: boolean }[];
+};
+
+const PROJECTS: Project[] = [
+  {
+    idx: "01",
+    name: "Cloud Infrastructure Automation",
+    tag: "Infrastructure as Code",
+    stack: "Terraform · AWS · GitHub Actions",
+    desc: "A complete, reproducible AWS stack provisioned with Terraform — EC2, RDS PostgreSQL, ECR, Route 53 and locked-down security groups. GitHub Actions builds the container image, pushes it to ECR and deploys on every code push using short-lived IAM roles, with health checks and a documented rollback path.",
+    links: [
+      {
+        label: "View on GitHub",
+        href: "https://github.com/SenseiSaad/Saas_devops",
+        external: true,
+      },
+    ],
+  },
+  {
+    idx: "02",
+    name: "Portfolio Backend & Admin CMS",
+    tag: "Backend · REST API · CMS",
+    stack: "Django 5 · DRF · PostgreSQL · Docker Compose",
+    desc: "The Django REST API behind this site, with a Django admin CMS for adding projects, work experience, logs and contact submissions dynamically — no code change needed to publish content. Cookie-based JWT auth protects admin actions, serializers validate every write, and Docker Compose keeps local and production environments in parity.",
+    links: [
+      {
+        label: "View on GitHub",
+        href: "https://github.com/SenseiSaad/Portfolio-backend",
+        external: true,
+      },
+    ],
+  },
+  {
+    idx: "03",
+    name: "Deskwise",
+    tag: "SaaS · AI Platform",
+    stack:
+      "Next.js 16 · Django 5 / DRF · PostgreSQL + pgvector · Redis · Celery · AWS ECS · Terraform",
+    desc: "Solo full-stack build of a private, multi-tenant AI knowledge base. Permission-aware RAG chat answers only from documents the asking user may see — with citations, audit logs and tenant isolation enforced in the query layer. Real-time team chat, deterministic document generation, Stripe billing and MFA, deployed on AWS ECS Fargate via Terraform and covered by 293 backend tests.",
+    links: [
+      {
+        label: "Live site",
+        href: "https://deskwise.saadops.site",
+        external: true,
+        accent: true,
+      },
+      {
+        label: "Read the case study",
+        href: "/projects/deskwise",
+        accent: true,
+      },
+    ],
+  },
 ];
 
 export default function ProjectsPage() {
@@ -28,23 +82,43 @@ export default function ProjectsPage() {
             Everything I&rsquo;ve built.
           </h1>
           <p className="note" style={{ marginTop: 14, maxWidth: "56ch" }}>
-            A fuller list of projects. Code is on GitHub where it&rsquo;s public.
+            Three production builds from 2025&ndash;2026. Code is on GitHub where
+            it&rsquo;s public.
           </p>
 
-          <div className="subgrid">
+          <div className="subgrid subgrid--projects">
             {PROJECTS.map((p) => (
-              <article className="subcard" key={p.name}>
+              <article className="subcard subcard--square" key={p.name}>
+                <div className="subcard__top">
+                  <span className="subcard__idx">{p.idx}</span>
+                  <span className="subcard__tag">{p.tag}</span>
+                </div>
                 <h3>{p.name}</h3>
                 <p className="subcard__stack">{p.stack}</p>
                 <p className="subcard__desc">{p.desc}</p>
-                <a
-                  href={`https://github.com/SenseiSaad/${p.repo}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="subcard__link"
-                >
-                  View on GitHub →
-                </a>
+                <div className="subcard__foot">
+                  {p.links.map((l) =>
+                    l.external ? (
+                      <a
+                        key={l.label}
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`subcard__link${l.accent ? " subcard__link--accent" : ""}`}
+                      >
+                        {l.label} ↗
+                      </a>
+                    ) : (
+                      <Link
+                        key={l.label}
+                        href={l.href}
+                        className={`subcard__link${l.accent ? " subcard__link--accent" : ""}`}
+                      >
+                        {l.label} →
+                      </Link>
+                    )
+                  )}
+                </div>
               </article>
             ))}
           </div>

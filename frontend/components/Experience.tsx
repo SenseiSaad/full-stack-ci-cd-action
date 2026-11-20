@@ -36,12 +36,12 @@ const JOBS: Job[] = [
   {
     year: "2025",
     period: "Mar 2025",
-    role: "Front-End Web Developer (Freelance)",
+    role: "Responsive frontend for a Web Game (Unreal Engine)",
     org: "Game Project · Pakistan",
     icon: "code",
-    tech: ["HTML · CSS", "JavaScript", "3D runtime (iframe)", "Responsive layouts"],
+    tech: ["HTML5", "CSS", "JavaScript", "Unreal Engine (iframe)", "Responsive layouts"],
     description:
-      "Developed a single-page interactive game website designed for browser play: integrated an in-browser 3D game runtime using an iframe, handled front-end animations and optimized responsive layouts across devices.",
+      "Built the browser frontend for a single-page web game shipped as an Unreal Engine build: the 3D runtime is embedded in an iframe while the HTML/JavaScript shell handles loading, page chrome, front-end animations and a fully responsive layout across desktop, tablet and mobile.",
   },
   {
     year: "2026",
