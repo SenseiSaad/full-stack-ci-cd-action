@@ -2087,8 +2087,8 @@ body::after {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(100deg, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.6) 42%, rgba(10, 10, 11, 0.15) 100%),
-    linear-gradient(0deg, rgba(10, 10, 11, 0.85) 0%, transparent 45%);
+    linear-gradient(100deg, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.68) 50%, rgba(10, 10, 11, 0.2) 100%),
+    linear-gradient(0deg, rgba(10, 10, 11, 0.85) 0%, transparent 55%);
 }
 .work-screen__content {
   position: relative;
