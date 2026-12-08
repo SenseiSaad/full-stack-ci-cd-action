@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
-import { gsap, revealOnScroll, splitReveal, prefersReducedMotion } from "@/lib/gsap";
+import RepoTree from "./RepoTree";
+import { revealOnScroll, splitReveal } from "@/lib/gsap";
 
-const STATS = [
-  { num: 2, suffix: "+", label: "Years experience" },
-  { num: 5, suffix: "+", label: "Projects shipped" },
-  { num: 2, suffix: "+", label: "Live deployments" },
+const FACTS = [
+  { k: "Experience", v: "3+ years" },
+  { k: "Live projects", v: "3+" },
+  { k: "Working", v: "Remote, US clients" },
 ];
 
 export default function About() {
@@ -18,42 +18,7 @@ export default function About() {
     revealOnScroll(el);
     el.querySelectorAll<HTMLElement>("[data-split]").forEach((h) => splitReveal(h));
 
-    // portrait slow parallax
-    const img = el.querySelector<HTMLElement>(".about__frame img");
-    if (img && !prefersReducedMotion()) {
-      gsap.fromTo(
-        img,
-        { yPercent: -6 },
-        {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: { trigger: ".about__frame", start: "top bottom", end: "bottom top", scrub: 1 },
-        }
-      );
-    }
 
-    // counters
-    el.querySelectorAll<HTMLElement>(".stat__num").forEach((node) => {
-      const target = Number(node.dataset.num ?? 0);
-      const span = node.querySelector<HTMLElement>(".n")!;
-      const counter = { v: 0 };
-      if (prefersReducedMotion()) {
-        span.textContent = String(target);
-        return;
-      }
-      gsap.to(counter, {
-        v: target,
-        duration: 1.8,
-        ease: "power2.out",
-        scrollTrigger: { trigger: node, start: "top 88%" },
-        onUpdate: () => {
-          span.textContent = String(Math.round(counter.v));
-        },
-        onComplete: () => {
-          span.textContent = String(target);
-        },
-      });
-    });
   }, []);
 
   return (
@@ -69,13 +34,13 @@ export default function About() {
             </h2>
             <div className="about__body lead" data-reveal>
               <p>
-                <span className="hi">Hi, I&rsquo;m Saad.</span> Cloud and DevOps
-                engineer deploying Linux applications on AWS with Terraform
-                and GitHub Actions, and resolving production incidents from
-                out-of-memory builds to EC2 migrations with DNS and SSL
-                cutover. Currently a Backend AI Engineer Intern at FlyRank AI,
-                open to
-                Cloud and DevOps roles, remote or on site in Lahore.
+                <span className="hi">Hi, I&rsquo;m Saad.</span> I deploy Linux
+                applications on AWS with Terraform and GitHub Actions, and I
+                have worked production incidents on a live EC2 server, from
+                out-of-memory builds to a migration with DNS and SSL cutover.
+                I am currently a Backend AI Engineer intern at FlyRank AI, and
+                I am looking for Cloud and DevOps roles, remote or on site in
+                Lahore.
               </p>
             </div>
             <ul className="about__tools" data-reveal>
@@ -91,29 +56,15 @@ export default function About() {
           </div>
 
           <div className="about__panel" data-reveal>
-            <figure className="about__frame">
-              <Image
-                src="/art/About.jpeg"
-                alt="VS Code file tree of a project with Terraform modules, GitHub Actions workflows and Docker files"
-                width={1000}
-                height={1792}
-                priority={false}
-              />
-              <figcaption className="caption">
-                <span>IaC &amp; CI/CD project tree</span>
-              </figcaption>
-            </figure>
+            <RepoTree />
           </div>
         </div>
 
         <div className="about__stats" data-reveal>
-          {STATS.map((s) => (
-            <div className="stat" key={s.label}>
-              <div className="stat__num" data-num={s.num} data-suffix={s.suffix}>
-                <span className="n">0</span>
-                <span className="plus">{s.suffix ? "+" : ""}</span>
-              </div>
-              <div className="stat__label">{s.label}</div>
+          {FACTS.map((f) => (
+            <div className="stat" key={f.k}>
+              <div className="stat__num stat__num--text">{f.v}</div>
+              <div className="stat__label">{f.k}</div>
             </div>
           ))}
         </div>

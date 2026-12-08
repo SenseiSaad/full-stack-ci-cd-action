@@ -21,8 +21,8 @@ const PROJECTS: Project[] = [
     idx: "01",
     name: "Cloud Infrastructure Automation",
     tag: "Infrastructure as Code",
-    stack: "Terraform · AWS · GitHub Actions",
-    desc: "A complete, reproducible AWS stack provisioned with Terraform — EC2, RDS PostgreSQL, ECR, Route 53 and locked-down security groups. GitHub Actions builds the container image, pushes it to ECR and deploys on every code push using short-lived IAM roles, with health checks and a documented rollback path.",
+    stack: "Terraform · AWS ECS Fargate · GitHub Actions",
+    desc: "A Django and Next.js task app with its AWS infrastructure written in Terraform: VPC, ALB, ECS Fargate, RDS PostgreSQL, ECR, Route 53, ACM certificates, Secrets Manager, CloudWatch alarms, and S3 with CloudFront for the frontend. GitHub Actions runs terraform plan and apply through OIDC, builds the image, pushes it to ECR and starts a new ECS deployment. Source is on GitHub.",
     links: [
       {
         label: "View on GitHub",
@@ -33,10 +33,10 @@ const PROJECTS: Project[] = [
   },
   {
     idx: "02",
-    name: "Portfolio Backend & Admin CMS",
-    tag: "Backend · REST API · CMS",
-    stack: "Django 5 · DRF · PostgreSQL · Docker Compose",
-    desc: "The Django REST API behind this site, with a Django admin CMS for adding projects, work experience, logs and contact submissions dynamically — no code change needed to publish content. Cookie-based JWT auth protects admin actions, serializers validate every write, and Docker Compose keeps local and production environments in parity.",
+    name: "Portfolio REST API",
+    tag: "Backend · REST API",
+    stack: "Django REST Framework · Docker · SQLite",
+    desc: "A Django REST Framework backend for a portfolio: projects and blogs over a read API, JWT login, and the Django admin for managing content. It runs in Docker with SQLite on a volume, and the repo documents a Gunicorn and Nginx deployment on EC2. This site does not call it yet.",
     links: [
       {
         label: "View on GitHub",
@@ -50,11 +50,11 @@ const PROJECTS: Project[] = [
     name: "Deskwise",
     tag: "SaaS · AI Platform",
     stack:
-      "Next.js 16 · Django 5 / DRF · PostgreSQL + pgvector · Redis · Celery · AWS ECS · Terraform",
-    desc: "Solo full-stack build of a private, multi-tenant AI knowledge base. Permission-aware RAG chat answers only from documents the asking user may see — with citations, audit logs and tenant isolation enforced in the query layer. Real-time team chat, deterministic document generation, Stripe billing and MFA, deployed on AWS ECS Fargate via Terraform and covered by 293 backend tests.",
+      "Next.js · Django REST · PostgreSQL + pgvector · Redis · Celery · Terraform",
+    desc: "A private, multi-tenant AI knowledge base. Permission-aware RAG chat answers only from documents the asking user may see, with citations, audit logs and tenant isolation in the query layer. It also has team chat, rule-based document generation, MFA and Stripe billing in test mode. The live demo runs on Vercel. The Terraform for AWS is written and validated but has not been applied.",
     links: [
       {
-        label: "Live site",
+        label: "Live demo",
         href: "https://deskwise.saadops.site",
         external: true,
         accent: true,
@@ -79,11 +79,10 @@ export default function ProjectsPage() {
           </Link>
           <span className="label">All projects</span>
           <h1 className="h-sec" style={{ marginTop: 18 }}>
-            Everything I&rsquo;ve built.
+            Projects.
           </h1>
           <p className="note" style={{ marginTop: 14, maxWidth: "56ch" }}>
-            Three production builds from 2025&ndash;2026. Code is on GitHub where
-            it&rsquo;s public.
+            Three projects from 2026. Each one says what state it is in.
           </p>
 
           <div className="subgrid subgrid--projects">

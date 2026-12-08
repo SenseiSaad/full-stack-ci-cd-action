@@ -29,7 +29,7 @@
     <rect x="102" y="93" width="28" height="28" rx="8" fill="none" stroke="#c39a5b" stroke-width="1.6"/>
     <text x="116" y="113" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#c39a5b">Tf</text>
     <text x="148" y="104" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="500" fill="#ededee">Terraform: infrastructure as code</text>
-    <text x="148" y="124" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#ededee" fill-opacity="0.5">one command rebuilds the whole stack</text>
+    <text x="148" y="124" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#ededee" fill-opacity="0.5">the whole stack defined as code</text>
   </g>
 
   <!-- connectors -->
@@ -51,8 +51,8 @@
     <rect x="106" y="248" width="24" height="36" rx="4" fill="none" stroke="#c9402a" stroke-width="1.6"/>
     <line x1="106" y1="260" x2="130" y2="260" stroke="#c9402a" stroke-opacity="0.7" stroke-width="1.2"/>
     <line x1="106" y1="272" x2="130" y2="272" stroke="#c9402a" stroke-opacity="0.7" stroke-width="1.2"/>
-    <text x="152" y="262" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="500" fill="#ededee">EC2 Ubuntu</text>
-    <text x="152" y="282" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#ededee" fill-opacity="0.5">Nginx · PM2 · app containers</text>
+    <text x="152" y="262" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="500" fill="#ededee">ECS Fargate</text>
+    <text x="152" y="282" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#ededee" fill-opacity="0.5">Django API behind an ALB</text>
   </g>
   <!-- RDS -->
   <g>
@@ -67,10 +67,10 @@
   <!-- side rows -->
   <g>
     <rect x="80" y="400" width="590" height="44" rx="12" fill="#121214" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
-    <text x="106" y="427" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.75"><tspan font-weight="500" fill="#ededee">ECR</tspan><tspan fill="#ededee" fill-opacity="0.45">: container images, pushed by CI</tspan></text>
+    <text x="106" y="427" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.75"><tspan font-weight="500" fill="#ededee">ECR</tspan><tspan fill="#ededee" fill-opacity="0.45">: container images, pushed by GitHub Actions</tspan></text>
   </g>
   <g>
     <rect x="80" y="452" width="590" height="44" rx="12" fill="#121214" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
-    <text x="106" y="479" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.75"><tspan font-weight="500" fill="#ededee">S3</tspan><tspan fill="#ededee" fill-opacity="0.45">: terraform remote state · IAM roles · security groups</tspan></text>
+    <text x="106" y="479" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.75"><tspan font-weight="500" fill="#ededee">S3</tspan><tspan fill="#ededee" fill-opacity="0.45">: terraform remote state · IAM roles · ALB · CloudFront</tspan></text>
   </g>
 </svg>

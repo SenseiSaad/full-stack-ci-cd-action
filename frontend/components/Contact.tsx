@@ -94,9 +94,9 @@ export default function Contact() {
         </span>
 
         <h2 className="contact__title" data-split>
-          Let&rsquo;s build and
+          Let&rsquo;s talk about
           <br />
-          deploy something.
+          your infrastructure.
         </h2>
 
         <button
@@ -195,8 +195,7 @@ export default function Contact() {
         </div>
 
         <p className="contact__note" data-reveal data-reveal-delay="0.3">
-          Open for full-time and freelance work, and usually replies within 24
-          hours.
+          Open to full-time and freelance Cloud and DevOps work.
         </p>
       </div>
     </section>

@@ -4,22 +4,22 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Deskwise — multi-tenant AI knowledge base · Saad Waseem",
+  title: "Deskwise, a multi-tenant AI knowledge base · Saad Waseem",
   description:
-    "Case study: Deskwise, a private multi-tenant RAG knowledge base with least-privilege document ACLs, deterministic document generation, and an AWS ECS Fargate deployment built with Terraform.",
+    "Case study: Deskwise, a private multi-tenant RAG knowledge base with least-privilege document ACLs and deterministic document generation. A live demo runs on Vercel; the AWS Terraform is written but not applied.",
 };
 
 const STATS = [
-  { num: "293", label: "Backend tests passing" },
   { num: "3", label: "Document ACL scopes" },
-  { num: "0", label: "High / critical CVEs" },
   { num: "9", label: "Terraform modules" },
+  { num: "3", label: "ECS services defined" },
+  { num: "2", label: "Terraform environments" },
 ];
 
 const FEATURES = [
   {
     title: "Permission-aware RAG chat",
-    body: "Hybrid retrieval — 70% dense pgvector cosine, 30% BM25 keyword with stemming — scoped to the documents the caller is allowed to see. Answers stream with exact citations, and the assistant says plainly when the documents do not contain the answer.",
+    body: "Hybrid retrieval, 70% dense pgvector cosine, 30% BM25 keyword with stemming, scoped to the documents the caller is allowed to see. Answers stream with exact citations, and the assistant says plainly when the documents do not contain the answer.",
   },
   {
     title: "Strict multi-tenancy",
@@ -27,7 +27,7 @@ const FEATURES = [
   },
   {
     title: "Least-privilege ACLs",
-    body: "Three scopes per document — company, department, or named individuals — plus one-document shares with partner companies, with download control and instant revocation.",
+    body: "Three scopes per document, company, department, or named individuals, plus one-document shares with partner companies, with download control and instant revocation.",
   },
   {
     title: "Team chat with @DeskWise",
@@ -35,7 +35,7 @@ const FEATURES = [
   },
   {
     title: "Deterministic DocGen",
-    body: "HR forms, leave requests, expense claims and official letters are filled by a rule-based template engine from real profile data — no hallucinated names, dates or amounts — then exported to .docx, .pdf, .md or .txt.",
+    body: "HR forms, leave requests, expense claims and official letters are filled by a rule-based template engine from real profile data, no hallucinated names, dates or amounts, then exported to .docx, .pdf, .md or .txt.",
   },
   {
     title: "BYO AI, zero-cloud option",
@@ -49,7 +49,7 @@ const SECURITY = [
   ["Encrypted provider keys", "Per-tenant LLM credentials are encrypted at rest with Fernet (AES-128-CBC + HMAC-SHA256) and never returned by the API."],
   ["SSRF guard", "Customer-supplied LLM base URLs are validated against private and metadata addresses, https only."],
   ["Tenant isolation", "Every retrieval, search and admin query scopes by company at the query layer, not the view layer, with tests that probe direct-ID access across tenants."],
-  ["Verified tests", "293 backend tests cover isolation, ACL edge cases, feature guards, billing failure paths, MFA, crypto and pgvector behaviour; 20 frontend Vitest tests cover the client."],
+  ["Tests", "The backend pytest suite covers tenant isolation, ACL edge cases, feature guards, billing failure paths, MFA, crypto and pgvector behaviour. The frontend has Vitest tests."],
 ];
 
 const DECISIONS = [
@@ -63,7 +63,7 @@ const DECISIONS = [
   },
   {
     title: "Fail-safe legal features",
-    body: "Attendance discipline ships warn-only. The system records and flags, and a human decides — the worst automation failure in HR is an account locked by a bug.",
+    body: "Attendance discipline ships warn-only. The system records and flags, and a human decides, the worst automation failure in HR is an account locked by a bug.",
   },
   {
     title: "Streaming as a contract",
@@ -102,7 +102,7 @@ export default function DeskwiseCaseStudy() {
             <p className="case__lead">
               A private, multi-tenant AI knowledge base for organizations. Bring
               your own documents, ask questions in plain language, and get
-              grounded answers with citations — only from what the asking user
+              grounded answers with citations, only from what the asking user
               is actually allowed to see.
             </p>
 
@@ -121,7 +121,7 @@ export default function DeskwiseCaseStudy() {
               </li>
               <li>
                 Status
-                <b>Live</b>
+                <b>Live demo on Vercel</b>
               </li>
             </ul>
 
@@ -132,7 +132,7 @@ export default function DeskwiseCaseStudy() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit live site ↗
+                Visit live demo ↗
               </a>
               <a
                 className="case__cta"
@@ -165,7 +165,7 @@ export default function DeskwiseCaseStudy() {
           <section className="case__section">
             <h2>The problem</h2>
             <p>
-              Companies sit on hundreds of documents — HR policies, contracts,
+              Companies sit on hundreds of documents, HR policies, contracts,
               SOPs, reports. Finding an answer usually means digging through
               folders or interrupting a colleague. Public AI chatbots are not an
               option: company data would leave the tenant boundary, answers are
@@ -195,7 +195,9 @@ export default function DeskwiseCaseStudy() {
           <section className="case__section">
             <h2>How it works</h2>
             <p>
-              One origin, three ECS services and one Terraform stack. The web
+              The diagram below is the target AWS architecture. The Terraform
+              for it is written and validated, and it has not been applied to
+              a live AWS account. The live demo runs on Vercel. The target is one origin, three ECS services and one Terraform stack. The web
               and API share a single ALB origin so HttpOnly cookie sessions work
               without cross-site workarounds.
             </p>
@@ -212,18 +214,19 @@ export default function DeskwiseCaseStudy() {
               <li>
                 <b>Retrieval.</b> A question is embedded, matched with pgvector
                 KNN over the caller&rsquo;s allowed documents, reranked with BM25,
-                and streamed back as NDJSON — sources first, then tokens.
+                and streamed back as NDJSON, sources first, then tokens.
               </li>
               <li>
-                <b>Keyless AI on AWS.</b> Model calls authenticate with the ECS
-                task role, scoped to specific Bedrock model ARNs. There are no
-                model API keys in the application.
+                <b>Keyless AI on AWS (target).</b> In the AWS design, model calls
+                authenticate with the ECS task role, scoped to specific Bedrock
+                model ARNs, so the application holds no model API keys. The
+                live demo uses Google Gemini instead.
               </li>
               <li>
-                <b>Deploys.</b> GitHub Actions authenticates to AWS through
-                OIDC, stages first, and separates build, plan and apply roles.
-                Infrastructure is linted with tflint and scanned with Checkov
-                (258 checks passing).
+                <b>Deploys.</b> The GitHub Actions workflows are written to
+                authenticate to AWS through OIDC, deploy to staging first, and
+                separate build, plan and apply roles.
+                Infrastructure is linted with tflint and scanned with Checkov.
               </li>
             </ul>
           </section>
@@ -249,7 +252,7 @@ export default function DeskwiseCaseStudy() {
             <ul className="case__list">
               <li>
                 <b>15 ms median time-to-first-byte</b> for a single user, and
-                172 ms median at 5&ndash;15 concurrent users. This is retrieval
+                172 ms median at 5 to 15 concurrent users. This is retrieval
                 time; real model latency adds on top.
               </li>
               <li>
@@ -261,8 +264,8 @@ export default function DeskwiseCaseStudy() {
             <p>
               These numbers come from a local Docker host with SQLite and a fake
               provider. They compare the application&rsquo;s own retrieval and
-              streaming cost, not AWS capacity — the launch shape is one API
-              task at 0.5 vCPU / 1 GiB, scaling on CPU.
+              streaming cost, not AWS capacity, the Terraform config sets
+              the launch shape as one API task, scaling on CPU.
             </p>
           </section>
 
@@ -281,11 +284,13 @@ export default function DeskwiseCaseStudy() {
           <section className="case__section">
             <h2>Status &amp; links</h2>
             <p>
-              Deskwise is live and proprietary, built end to end by me: design,
-              Django and DRF backend, Next.js frontend, Terraform
-              infrastructure, tests and documentation. Local setup is one
-              command; the same stack runs on Docker Compose or the AWS
-              Terraform modules.
+              The live demo runs on Vercel with a managed PostgreSQL database
+              and Google Gemini as the AI provider. Vercel serverless
+              functions do not support WebSockets, so the real-time team chat
+              needs the container setup, which runs locally with Docker
+              Compose. Stripe billing is in test mode. I built it end to end:
+              design, Django and DRF backend, Next.js frontend, Terraform
+              infrastructure, tests and documentation.
             </p>
             <div className="case__actions">
               <a

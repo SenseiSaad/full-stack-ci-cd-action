@@ -36,7 +36,7 @@ export default function Footer() {
             <h4>Engineer</h4>
             <p>
               Saad Waseem, Cloud and DevOps engineer based in Lahore and working
-              remote. AWS infrastructure, CI/CD pipelines and calm on-call.
+              remote. AWS infrastructure, Terraform and CI/CD pipelines.
             </p>
           </div>
           <div className="footer__col">

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, splitToChars, prefersReducedMotion } from "@/lib/gsap";
+import Pipeline from "./Pipeline";
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -20,6 +21,32 @@ export default function Hero() {
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // scroll-linked drift on the name, and a soft spotlight that follows the pointer
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const el = root.current!;
+    const ctx = gsap.context(() => {
+      gsap.to(".hero__title .l1", {
+        xPercent: -6, ease: "none",
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+      gsap.to(".hero__title .l2", {
+        xPercent: 6, ease: "none",
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+    }, el);
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    el.addEventListener("pointermove", move);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      ctx.revert();
+    };
   }, []);
 
   // intro choreography, runs when the loader finishes
@@ -44,6 +71,7 @@ export default function Hero() {
         .to(q(".hero__kicker"), { opacity: 1, y: 0, duration: 0.9 }, 0.5)
         .to(q(".hero__sub"), { opacity: 1, y: 0, duration: 0.9 }, 0.85)
         .to(q(".hero__cta"), { opacity: 1, y: 0, duration: 0.9 }, 1)
+        .to(q(".hero__visual"), { opacity: 1, y: 0, duration: 1 }, 0.9)
         .to(q(".hero__bottom"), { opacity: 1, y: 0, duration: 0.9 }, 1.1);
     };
 
@@ -61,36 +89,34 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <div className="hero__kicker label" data-hero>
-        Portfolio © 2026 · Cloud / DevOps Engineer
-      </div>
-
-      <div className="hero__title-wrap">
-        <h1 className="hero__title">
-          <span className="l1">SAAD</span>
-          <span className="l2">WASEEM</span>
-        </h1>
-
-        <div className="hero__side">
-          <p className="hero__sub" data-hero>
-            I&rsquo;m a Lahore-based <em>Cloud &amp; DevOps engineer</em>. I run
-            Linux backends in production on AWS: Terraform and CI/CD to build
-            the infrastructure, Nginx, Docker and PM2 to keep services online.
-            In plain terms: I set servers up, keep them online, and make deploys
-            boring and repeatable.
+      <div className="hero__spot" aria-hidden />
+      <div className="hero__grid">
+        <div className="hero__copy">
+          <p className="hero__kicker" data-hero>
+            Cloud and DevOps engineer · Lahore, Pakistan
           </p>
-
+          <h1 className="hero__title">
+            <span className="l1">Saad</span>
+            <span className="l2">Waseem</span>
+          </h1>
+          <p className="hero__sub" data-hero>
+            I deploy Linux applications on AWS with Terraform and GitHub
+            Actions, and I fix production problems: out-of-memory builds, bad
+            startup paths, and server migrations with DNS and SSL cutover.
+          </p>
           <div className="hero__cta" data-hero>
             <a href="#projects" data-scroll-to="#projects" className="btn btn--solid">
               View projects <span className="arrow">→</span>
             </a>
             <a href="#contact" data-scroll-to="#contact" className="btn">
-              Get in touch
+              Contact
             </a>
           </div>
         </div>
+        <div className="hero__visual" data-hero>
+          <Pipeline />
+        </div>
       </div>
-
       <div className="hero__bottom" data-hero>
         <span className="hero__scroll">
           Scroll <span className="line" />

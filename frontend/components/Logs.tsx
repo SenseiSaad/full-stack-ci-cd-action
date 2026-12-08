@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealOnScroll, splitReveal } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, revealOnScroll, splitReveal } from "@/lib/gsap";
 import { LOGS } from "./logs-data";
 
 export { LOGS };
@@ -14,6 +14,14 @@ export default function Logs() {
     root.current!.querySelectorAll<HTMLElement>("[data-split]").forEach((h) =>
       splitReveal(h)
     );
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".log-card", {
+        y: 36, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.09,
+        scrollTrigger: { trigger: ".logs__grid", start: "top 82%", once: true },
+      });
+    }, root);
+    return () => ctx.revert();
   }, []);
 
   return (

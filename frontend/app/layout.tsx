@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from "next";
 
-// Self-hosted fonts (Fontsource) — no runtime requests to Google Fonts.
-import "@fontsource/syne/400.css";
-import "@fontsource/syne/500.css";
-import "@fontsource/syne/600.css";
-import "@fontsource/syne/700.css";
-import "@fontsource/syne/800.css";
+// Self-hosted fonts (Fontsource), no runtime requests to Google Fonts.
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Saad Waseem · Cloud / DevOps Engineer",
   description:
-    "Portfolio of Saad Waseem, a Cloud and DevOps engineer deploying and supporting Linux applications on AWS with Terraform, GitHub Actions CI/CD, Docker and Nginx.",
+    "Saad Waseem is a Cloud and DevOps engineer in Lahore. He deploys and supports Linux applications on AWS with Terraform, GitHub Actions, Docker and Nginx.",
 };
 
 export const viewport: Viewport = {

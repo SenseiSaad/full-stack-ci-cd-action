@@ -30,7 +30,7 @@
     <rect x="944" y="155" width="28" height="28" rx="7" fill="none" stroke="#c39a5b" stroke-width="1.6"/>
     <text x="958" y="175" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#c39a5b">Tf</text>
     <text x="992" y="165" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">Terraform: infrastructure as code</text>
-    <text x="992" y="185" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ededee" fill-opacity="0.5">one command rebuilds the whole stack</text>
+    <text x="992" y="185" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ededee" fill-opacity="0.5">the whole stack defined as code</text>
   </g>
 
   <!-- connectors -->
@@ -54,8 +54,8 @@
     <rect x="944" y="359" width="24" height="36" rx="4" fill="none" stroke="#c9402a" stroke-width="1.6"/>
     <line x1="944" y1="371" x2="968" y2="371" stroke="#c9402a" stroke-opacity="0.7" stroke-width="1.2"/>
     <line x1="944" y1="383" x2="968" y2="383" stroke="#c9402a" stroke-opacity="0.7" stroke-width="1.2"/>
-    <text x="986" y="370" font-family="IBM Plex Mono, monospace" font-size="15.5" font-weight="500" fill="#ededee">EC2 Ubuntu</text>
-    <text x="986" y="393" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">Nginx · PM2 · app containers</text>
+    <text x="986" y="370" font-family="IBM Plex Mono, monospace" font-size="15.5" font-weight="500" fill="#ededee">ECS Fargate</text>
+    <text x="986" y="393" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">Django API behind an ALB</text>
   </g>
   <!-- RDS -->
   <g>
@@ -79,5 +79,5 @@
     <text x="1440" y="454" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ededee" fill-opacity="0.45">terraform state</text>
   </g>
 
-  <text x="920" y="576" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.5">EC2 · RDS · ECR · Route 53 · security groups, defined in .tf and applied with review</text>
+  <text x="920" y="576" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.5">ALB · ECS · RDS · ECR · Route 53 · S3 + CloudFront, defined in .tf</text>
 </svg>

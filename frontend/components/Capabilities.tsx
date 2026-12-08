@@ -1,43 +1,43 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealOnScroll, splitReveal } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, revealOnScroll, splitReveal } from "@/lib/gsap";
 
 const CARDS = [
   {
     idx: "01",
     title: "Cloud (AWS)",
-    desc: "Production AWS: compute, storage, networking and secrets management I can stand behind when something goes wrong at night.",
-    list: ["EC2", "S3", "RDS PostgreSQL", "ECR", "Route 53", "IAM", "CloudWatch", "Secrets Manager", "VPC", "Security Groups", "AMI"],
+    desc: "Compute, storage, networking and secrets on AWS.",
+    list: ["EC2", "S3", "RDS PostgreSQL", "ECR", "ECS Fargate", "Route 53", "IAM", "CloudWatch", "Secrets Manager", "VPC", "Security Groups", "AMI"],
   },
   {
     idx: "02",
     title: "DevOps & Automation",
-    desc: "If I have to do it twice by hand, I turn it into a pipeline. Infrastructure and deploys written as code.",
-    list: ["Terraform + S3 remote state", "Docker", "Docker Compose", "GitHub Actions CI/CD", "Git", "Bash"],
+    desc: "Infrastructure and deploys written as code, run by pipelines.",
+    list: ["Terraform", "S3 remote state", "Docker", "Docker Compose", "GitHub Actions CI/CD", "Git", "Bash"],
   },
   {
     idx: "03",
     title: "Linux & Web Servers",
-    desc: "Boring servers on purpose: hardened, supervised, logged and easy to recover.",
-    list: ["Ubuntu administration", "Nginx reverse proxy", "Systemd", "SSH", "SSL/TLS Certbot", "DNS"],
+    desc: "Setting up, supervising and recovering Linux servers.",
+    list: ["Ubuntu administration", "Nginx reverse proxy", "systemd", "PM2", "SSH", "SSL/TLS Certbot", "DNS"],
   },
   {
     idx: "04",
     title: "Backend Development",
-    desc: "A light supporting skill: simple REST APIs that help application teams ship features.",
+    desc: "REST APIs in Django, plus Node.js and TypeScript at build and deploy level.",
     list: ["Python", "Django", "Django REST Framework", "REST APIs", "JWT authentication", "Node.js", "TypeScript"],
   },
   {
     idx: "05",
     title: "Databases & Caching",
-    desc: "Data modelled properly and served fast: ORM discipline, schema migrations and caching where it counts.",
+    desc: "Relational data, migrations and caching.",
     list: ["PostgreSQL", "Redis", "SQLite", "Django ORM", "Database migrations"],
   },
   {
     idx: "06",
     title: "Monitoring & Troubleshooting",
-    desc: "Incidents become documented fixes, not repeated surprises: metrics, logs and written runbooks.",
+    desc: "Reading logs, finding the cause, and writing the fix down.",
     list: ["CloudWatch", "Log analysis", "Incident diagnosis", "Root cause analysis", "Runbook documentation"],
   },
 ];
@@ -50,6 +50,14 @@ export default function Capabilities() {
     root.current!.querySelectorAll<HTMLElement>("[data-split]").forEach((h) =>
       splitReveal(h)
     );
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".cap__card", {
+        y: 36, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.09,
+        scrollTrigger: { trigger: ".cap__grid", start: "top 82%", once: true },
+      });
+    }, root);
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -68,7 +76,7 @@ export default function Capabilities() {
               <div>
                 <div className="cap__top">
                   <span>{c.idx}</span>
-                  <span>SAAD</span>
+                  <span aria-hidden />
                 </div>
                 <h3>{c.title}</h3>
                 <p className="cap__desc">{c.desc}</p>

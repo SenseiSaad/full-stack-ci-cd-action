@@ -27,33 +27,33 @@
     <rect x="944" y="155" width="28" height="28" rx="7" fill="none" stroke="#2dd4bf" stroke-width="1.6"/>
     <text x="958" y="175" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#2dd4bf">DR</text>
     <text x="992" y="165" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">Django REST Framework</text>
-    <text x="992" y="185" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ededee" fill-opacity="0.5">the modular API backing this portfolio</text>
+    <text x="992" y="185" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ededee" fill-opacity="0.5">backend for this portfolio</text>
   </g>
 
   <!-- endpoints -->
   <g>
     <rect x="920" y="240" width="460" height="56" rx="14" fill="#121214" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
     <circle cx="952" cy="268" r="6" fill="#2dd4bf"/>
-    <text x="984" y="263" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /api/projects</text>
+    <text x="984" y="263" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /api/projects/view_all</text>
     <text x="984" y="284" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">portfolio projects</text>
   </g>
   <g>
     <rect x="920" y="312" width="460" height="56" rx="14" fill="#121214" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
     <circle cx="952" cy="340" r="6" fill="#c39a5b"/>
-    <text x="984" y="335" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /api/experience</text>
-    <text x="984" y="356" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">work history</text>
+    <text x="984" y="335" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /api/blogs/</text>
+    <text x="984" y="356" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">blog posts</text>
   </g>
   <g>
     <rect x="920" y="384" width="460" height="56" rx="14" fill="#121214" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
     <circle cx="952" cy="412" r="6" fill="#ef9fb4"/>
-    <text x="984" y="407" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /api/logs</text>
-    <text x="984" y="428" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">engineering write-ups</text>
+    <text x="984" y="407" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">POST /api/auth/login/</text>
+    <text x="984" y="428" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">JWT access token</text>
   </g>
   <g>
     <rect x="920" y="456" width="460" height="56" rx="14" fill="#121214" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
     <circle cx="952" cy="484" r="6" fill="#c9402a"/>
-    <text x="984" y="479" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">POST /api/contact</text>
-    <text x="984" y="500" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">contact form intake</text>
+    <text x="984" y="479" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#ededee">GET /admin/</text>
+    <text x="984" y="500" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ededee" fill-opacity="0.5">Django admin</text>
   </g>
 
   <!-- side cards -->
@@ -66,9 +66,9 @@
   </g>
   <g>
     <rect x="1420" y="402" width="160" height="64" rx="12" fill="#121214" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
-    <text x="1440" y="428" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#ededee">PostgreSQL</text>
-    <text x="1440" y="448" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ededee" fill-opacity="0.45">relational store</text>
+    <text x="1440" y="428" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#ededee">SQLite</text>
+    <text x="1440" y="448" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ededee" fill-opacity="0.45">volume-persisted</text>
   </g>
 
-  <text x="920" y="576" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.5">Docker Compose: local development matches production, container for container</text>
+  <text x="920" y="576" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#ededee" fill-opacity="0.5">Docker Compose · Gunicorn behind Nginx on EC2</text>
 </svg>
