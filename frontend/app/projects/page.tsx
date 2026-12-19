@@ -47,21 +47,21 @@ const PROJECTS: Project[] = [
   },
   {
     idx: "03",
-    name: "Deskwise",
+    name: "DocuTrust AI",
     tag: "SaaS · AI Platform",
     stack:
-      "Next.js · Django REST · PostgreSQL + pgvector · Redis · Celery · Terraform",
-    desc: "A private, multi-tenant AI knowledge base. Permission-aware RAG chat answers only from documents the asking user may see, with citations, audit logs and tenant isolation in the query layer. It also has team chat, rule-based document generation, MFA and Stripe billing in test mode. The live demo runs on Vercel. The Terraform for AWS is written and validated but has not been applied.",
+      "Next.js · Django REST · PostgreSQL + pgvector · BM25 · Celery · Vercel",
+    desc: "A private document workspace that brings PDFs, Word files, spreadsheets, presentations, and notes into one searchable index. Answers include source passages, and permission-aware retrieval keeps each response within the documents a person can access. Includes team workspaces, multiple AI-provider options, audit history, and four question languages.",
     links: [
       {
-        label: "Live demo",
-        href: "https://deskwise.saadops.site",
+        label: "Live product",
+        href: "https://docutrust.saadops.site",
         external: true,
         accent: true,
       },
       {
         label: "Read the case study",
-        href: "/projects/deskwise",
+        href: "/projects/docutrust/",
         accent: true,
       },
     ],

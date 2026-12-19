@@ -2392,9 +2392,21 @@ body::after {
 }
 .subcard__link--accent:hover { color: var(--accent-teal) !important; opacity: 0.8; }
 
-/* ---------- CASE STUDY (/projects/deskwise) ---------- */
+/* ---------- CASE STUDY (/projects/docutrust) ---------- */
 .case { max-width: 1080px; }
 .case__hero { margin-top: 30px; }
+.case__screenshot-frame {
+  margin: 40px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+.case__screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .case__title {
   font-family: var(--font-d);
   font-weight: 600;
@@ -2466,6 +2478,12 @@ body::after {
   color: var(--bg);
   background: var(--accent-teal);
   border-color: var(--accent-teal);
+}
+.case__role-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 .case__stats {
   display: grid;

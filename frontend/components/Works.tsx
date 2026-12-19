@@ -5,7 +5,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { gsap, prefersReducedMotion, revealOnScroll, splitReveal } from "@/lib/gsap";
 
-const PROJECTS = [
+type WorkProject = {
+  idx: string;
+  title: string;
+  img: string;
+  mobileImg?: string;
+  alt: string;
+  tag: string;
+  year: string;
+  role: string;
+  stack: string;
+  status: string;
+  desc: string;
+  chips: string[];
+  href?: string;
+  live?: string;
+  caseStudy?: string;
+};
+
+const PROJECTS: WorkProject[] = [
   {
     idx: "01",
     title: "Cloud Infrastructure Automation",
@@ -38,20 +56,19 @@ const PROJECTS = [
   },
   {
     idx: "03",
-    title: "Deskwise",
-    img: "/art/openvault-desktop.png",
-    mobileImg: "/art/openvault-mobile.png",
-    alt: "Deskwise web app shown in a browser window: private multi-tenant AI knowledge base with permission-aware RAG chat",
+    title: "DocuTrust AI",
+    img: "/docutrust.png",
+    mobileImg: "/docutrust.png",
+    alt: "DocuTrust AI website: a private document workspace with cited answers and permission-aware search",
     tag: "SaaS · AI Platform",
     year: "2026",
-    role: "Solo full-stack engineer",
-    stack: "Next.js · Django REST · PostgreSQL + pgvector · Redis · Celery · Terraform",
-    status: "Live demo",
-    desc: "A private, multi-tenant AI knowledge base. RAG chat answers only from documents the asking user may see, with citations, audit logs and tenant isolation in the query layer. The live demo runs on Vercel. The AWS Terraform is written and validated but not applied.",
-    chips: ["Next.js", "Django REST", "pgvector RAG", "Celery", "Redis", "Terraform"],
-    href: "https://github.com/SenseiSaad/openvault",
-    live: "https://deskwise.saadops.site",
-    caseStudy: "/projects/deskwise",
+    role: "Full-stack product",
+    stack: "Next.js · Django REST · PostgreSQL + pgvector · BM25 · Celery",
+    status: "Live product",
+    desc: "A private document workspace that turns policies, contracts, spreadsheets, and notes into a searchable source of answers. Every answer links to its passage, and each search respects the person’s document permissions.",
+    chips: ["Next.js", "Django REST", "pgvector", "BM25", "Celery", "Gemini · Ollama"],
+    live: "https://docutrust.saadops.site",
+    caseStudy: "/projects/docutrust/",
   },
 ];
 export default function Works() {
@@ -164,14 +181,16 @@ export default function Works() {
                       Case study <span className="arr">→</span>
                     </Link>
                   )}
-                  <a
-                    className="work-screen__link"
-                    href={w.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    GitHub <span className="arr">→</span>
-                  </a>
+                  {w.href && (
+                    <a
+                      className="work-screen__link"
+                      href={w.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub <span className="arr">→</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
